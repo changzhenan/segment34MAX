@@ -28,6 +28,8 @@
     <font id="led_big_readable" filename="led_big_readable.fnt" antialias="false"/>
     <font id="led_big_lines" filename="led_big_lines.fnt" antialias="false"/>
     <font id="led_bigger" filename="led_bigger.fnt" antialias="false"/>
+    <font id="led_bigger_readable" filename="led_bigger_readable.fnt" antialias="true"/>
+    <font id="led_bigger_lines" filename="led_bigger_lines.fnt" antialias="false"/>
     <font id="smol" filename="smol.fnt" antialias="false" />
     <font id="xsmol" filename="xsmol.fnt" antialias="false" />
     <font id="moon" filename="moon.fnt" antialias="true" />

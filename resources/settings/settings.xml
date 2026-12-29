@@ -414,6 +414,14 @@
         </settingConfig>
     </setting>
 
+    <setting propertyKey="@Properties.bottomFieldFontVariant" title="Bottom field font style:">
+            <settingConfig type="list">
+                <listEntry value="0">Dots</listEntry>
+                <listEntry value="1">Blended</listEntry>
+                <listEntry value="2">Lines (highest contrast)</listEntry>
+            </settingConfig>
+    </setting>
+
     <setting propertyKey="@Properties.bottomFieldFontSize" title="Bottom field font size:">
             <settingConfig type="list">
                 <listEntry value="0">Large font size</listEntry>

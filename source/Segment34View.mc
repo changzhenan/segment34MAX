@@ -149,6 +149,7 @@ class Segment34View extends WatchUi.WatchFace {
     hidden var propLabelVisibility as Number = 0;
     hidden var propSmallFontVariant as Number = 0;
     hidden var propBottomFieldFontSize as Number = 0;
+    hidden var propBottomFieldFontVariant as Number = 0;
     hidden var propClockFont as Number = 0;
     hidden var propClockGradientOverlay as Number = 0;
 
@@ -173,7 +174,7 @@ class Segment34View extends WatchUi.WatchFace {
 
     (:Round240) const bottomFieldBg = "#";
     (:Round260) const bottomFieldBg = "#";
-    (:Round280) const bottomFieldBg = "$";
+    (:Round280) hidden var bottomFieldBg as String = "$";
     (:Round360) const bottomFieldBg = "#";
     (:Round390) const bottomFieldBg = "#";
     (:Round416) const bottomFieldBg = "#";
@@ -223,6 +224,13 @@ class Segment34View extends WatchUi.WatchFace {
         updateWeather();
     }
 
+    hidden function loadBottomFont(dots as ResourceId, blended as ResourceId, lines as ResourceId) as FontResource {
+        var font = dots;
+        if(propBottomFieldFontVariant == 1) { font = blended; }
+        if(propBottomFieldFontVariant == 2) { font = lines; }
+        return Application.loadResource(font) as FontResource;
+    }
+
     (:Round240)
     hidden function loadResources() as Void {
         if(propClockFont == 0) {
@@ -235,8 +243,8 @@ class Segment34View extends WatchUi.WatchFace {
         if(propSmallFontVariant == 0) { fontSmallData = Application.loadResource(Rez.Fonts.led_small); }
         if(propSmallFontVariant == 1) { fontSmallData = Application.loadResource(Rez.Fonts.led_small_readable); }
         if(propSmallFontVariant == 2) { fontSmallData = fontTinyDataPlus; }
-        if(propBottomFieldFontSize == 0) { fontLargeData = Application.loadResource(Rez.Fonts.led); }
-        if(propBottomFieldFontSize == 1) { fontLargeData = Application.loadResource(Rez.Fonts.led_small); }
+        if(propBottomFieldFontSize == 0) { fontLargeData = loadBottomFont(Rez.Fonts.led, Rez.Fonts.led_inbetween, Rez.Fonts.led_lines); }
+        if(propBottomFieldFontSize == 1) { fontLargeData = loadBottomFont(Rez.Fonts.led_small, Rez.Fonts.led_small_readable, Rez.Fonts.led_small_lines); }
         fontLabel = fontTinyData;
         fontBattery = Application.loadResource(Rez.Fonts.led_small_lines);
 
@@ -272,8 +280,8 @@ class Segment34View extends WatchUi.WatchFace {
         if(propSmallFontVariant == 0) { fontSmallData = Application.loadResource(Rez.Fonts.led); }
         if(propSmallFontVariant == 1) { fontSmallData = Application.loadResource(Rez.Fonts.led_inbetween); }
         if(propSmallFontVariant == 2) { fontSmallData = Application.loadResource(Rez.Fonts.led_lines); }
-        if(propBottomFieldFontSize == 0) { fontLargeData = Application.loadResource(Rez.Fonts.led); }
-        if(propBottomFieldFontSize == 1) { fontLargeData = Application.loadResource(Rez.Fonts.led_small); }
+        if(propBottomFieldFontSize == 0) { fontLargeData = loadBottomFont(Rez.Fonts.led, Rez.Fonts.led_inbetween, Rez.Fonts.led_lines); }
+        if(propBottomFieldFontSize == 1) { fontLargeData = loadBottomFont(Rez.Fonts.led_small, Rez.Fonts.led_small_readable, Rez.Fonts.led_small_lines); }
         fontLabel = fontTinyData;
         fontBattery = Application.loadResource(Rez.Fonts.led_small_lines);
 
@@ -299,6 +307,8 @@ class Segment34View extends WatchUi.WatchFace {
 
     (:Round280)
     hidden function loadResources() as Void {
+        // Only the dotted fonts include the alternate background glyph.
+        bottomFieldBg = propBottomFieldFontVariant == 0 ? "$" : "#";
         if(propClockFont == 0) {
             fontClock = Application.loadResource(Rez.Fonts.segments80wide);
         } else {
@@ -309,8 +319,8 @@ class Segment34View extends WatchUi.WatchFace {
         if(propSmallFontVariant == 0) { fontSmallData = Application.loadResource(Rez.Fonts.led); }
         if(propSmallFontVariant == 1) { fontSmallData = Application.loadResource(Rez.Fonts.led_inbetween); }
         if(propSmallFontVariant == 2) { fontSmallData = Application.loadResource(Rez.Fonts.led_lines); }
-        if(propBottomFieldFontSize == 0) { fontLargeData = Application.loadResource(Rez.Fonts.led_big); }
-        if(propBottomFieldFontSize == 1) { fontLargeData = Application.loadResource(Rez.Fonts.led); }
+        if(propBottomFieldFontSize == 0) { fontLargeData = loadBottomFont(Rez.Fonts.led_big, Rez.Fonts.led_big_readable, Rez.Fonts.led_big_lines); }
+        if(propBottomFieldFontSize == 1) { fontLargeData = loadBottomFont(Rez.Fonts.led, Rez.Fonts.led_inbetween, Rez.Fonts.led_lines); }
         fontLabel = fontTinyData;
         fontAODData = Application.loadResource(Rez.Fonts.led);
         fontBattery = Application.loadResource(Rez.Fonts.led_small_lines);
@@ -349,8 +359,8 @@ class Segment34View extends WatchUi.WatchFace {
         if(propSmallFontVariant == 0) { fontSmallData = Application.loadResource(Rez.Fonts.led_big); }
         if(propSmallFontVariant == 1) { fontSmallData = Application.loadResource(Rez.Fonts.led_big_readable); }
         if(propSmallFontVariant == 2) { fontSmallData = Application.loadResource(Rez.Fonts.led_big_lines); }
-        if(propBottomFieldFontSize == 0) { fontLargeData = Application.loadResource(Rez.Fonts.led_big); }
-        if(propBottomFieldFontSize == 1) { fontLargeData = Application.loadResource(Rez.Fonts.led); }
+        if(propBottomFieldFontSize == 0) { fontLargeData = loadBottomFont(Rez.Fonts.led_big, Rez.Fonts.led_big_readable, Rez.Fonts.led_big_lines); }
+        if(propBottomFieldFontSize == 1) { fontLargeData = loadBottomFont(Rez.Fonts.led, Rez.Fonts.led_inbetween, Rez.Fonts.led_lines); }
         fontLabel = fontTinyData;
         fontAODData = Application.loadResource(Rez.Fonts.led_big);
         fontBattery = Application.loadResource(Rez.Fonts.led_lines);
@@ -398,8 +408,8 @@ class Segment34View extends WatchUi.WatchFace {
         if(propSmallFontVariant == 0) { fontSmallData = Application.loadResource(Rez.Fonts.led_big); }
         if(propSmallFontVariant == 1) { fontSmallData = Application.loadResource(Rez.Fonts.led_big_readable); }
         if(propSmallFontVariant == 2) { fontSmallData = Application.loadResource(Rez.Fonts.led_big_lines); }
-        if(propBottomFieldFontSize == 0) { fontLargeData = Application.loadResource(Rez.Fonts.led_bigger); }
-        if(propBottomFieldFontSize == 1) { fontLargeData = Application.loadResource(Rez.Fonts.led_big); }
+        if(propBottomFieldFontSize == 0) { fontLargeData = loadBottomFont(Rez.Fonts.led_bigger, Rez.Fonts.led_bigger_readable, Rez.Fonts.led_bigger_lines); }
+        if(propBottomFieldFontSize == 1) { fontLargeData = loadBottomFont(Rez.Fonts.led_big, Rez.Fonts.led_big_readable, Rez.Fonts.led_big_lines); }
         fontLabel = fontTinyData;
         fontAODData = Application.loadResource(Rez.Fonts.led_big);
         fontBattery = fontTinyDataPlus;
@@ -447,8 +457,8 @@ class Segment34View extends WatchUi.WatchFace {
         if(propSmallFontVariant == 0) { fontSmallData = Application.loadResource(Rez.Fonts.led_big); }
         if(propSmallFontVariant == 1) { fontSmallData = Application.loadResource(Rez.Fonts.led_big_readable); }
         if(propSmallFontVariant == 2) { fontSmallData = Application.loadResource(Rez.Fonts.led_big_lines); }
-        if(propBottomFieldFontSize == 0) { fontLargeData = Application.loadResource(Rez.Fonts.led_bigger); }
-        if(propBottomFieldFontSize == 1) { fontLargeData = Application.loadResource(Rez.Fonts.led_big); }
+        if(propBottomFieldFontSize == 0) { fontLargeData = loadBottomFont(Rez.Fonts.led_bigger, Rez.Fonts.led_bigger_readable, Rez.Fonts.led_bigger_lines); }
+        if(propBottomFieldFontSize == 1) { fontLargeData = loadBottomFont(Rez.Fonts.led_big, Rez.Fonts.led_big_readable, Rez.Fonts.led_big_lines); }
         fontLabel = fontTinyData;
         fontAODData = Application.loadResource(Rez.Fonts.led_big);
         fontBattery = fontTinyDataPlus;
@@ -494,8 +504,8 @@ class Segment34View extends WatchUi.WatchFace {
         if(propSmallFontVariant == 0) { fontSmallData = Application.loadResource(Rez.Fonts.led_big); }
         if(propSmallFontVariant == 1) { fontSmallData = Application.loadResource(Rez.Fonts.led_big_readable); }
         if(propSmallFontVariant == 2) { fontSmallData = Application.loadResource(Rez.Fonts.led_big_lines); }
-        if(propBottomFieldFontSize == 0) { fontLargeData = Application.loadResource(Rez.Fonts.led_bigger); }
-        if(propBottomFieldFontSize == 1) { fontLargeData = Application.loadResource(Rez.Fonts.led_big); }
+        if(propBottomFieldFontSize == 0) { fontLargeData = loadBottomFont(Rez.Fonts.led_bigger, Rez.Fonts.led_bigger_readable, Rez.Fonts.led_bigger_lines); }
+        if(propBottomFieldFontSize == 1) { fontLargeData = loadBottomFont(Rez.Fonts.led_big, Rez.Fonts.led_big_readable, Rez.Fonts.led_big_lines); }
         fontLabel = fontTinyData;
         fontAODData = Application.loadResource(Rez.Fonts.led_big);
         fontBattery = fontTinyDataPlus;
@@ -1160,6 +1170,7 @@ class Segment34View extends WatchUi.WatchFace {
         propWeekOffset = Application.Properties.getValue("weekOffset") as Number;
         propSmallFontVariant = Application.Properties.getValue("smallFontVariant") as Number;
         propBottomFieldFontSize = Application.Properties.getValue("bottomFieldFontSize") as Number;
+        propBottomFieldFontVariant = Application.Properties.getValue("bottomFieldFontVariant") as Number;
         propClockFont = Application.Properties.getValue("clockFont") as Number;
         propClockGradientOverlay = Application.Properties.getValue("clockGradientOverlay") as Number;
         propIs24H = System.getDeviceSettings().is24Hour;

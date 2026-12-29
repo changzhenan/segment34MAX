@@ -14,6 +14,7 @@ The watchface features the following:
 - Configurable: Steps / Calories / Distance
 - Battery days remaining (or percentage on some watches)
 - Always on mode
+- Choose Dots (default), Blended or Lines under **Bottom field font style** independently of the bottom field size and the small font above the clock.
 - Settings in the Garmin app
 
 
@@ -51,7 +52,6 @@ Pull requests are welcome, but please follow the following guidelines:
 - Race predictions
 - Weather caching
 - Monthly run/bike distance
-- Font options for bottom fields as well (lines, blended, dots)
 
 - Move battery icon up a few px
 
